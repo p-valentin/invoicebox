@@ -7,7 +7,7 @@ import { TRANSLATIONS } from './i18n.js';
 import { LICENSE_CONFIG, isProActive, verifyAndActivateLicense } from './license.js';
 
 const state = {
-  lang: 'en',
+  lang: window.__INITIAL_LANG__ || 'en',
   allInvoices: [],
   skipped: [],
   errors: [],

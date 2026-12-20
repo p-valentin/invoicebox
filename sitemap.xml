@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://p-valentin.github.io/invoicebox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://p-valentin.github.io/invoicebox/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://p-valentin.github.io/invoicebox/ro/" />
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://p-valentin.github.io/invoicebox/ro/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://p-valentin.github.io/invoicebox/" />
+    <xhtml:link rel="alternate" hreflang="ro" href="https://p-valentin.github.io/invoicebox/ro/" />
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 </urlset>

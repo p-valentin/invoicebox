@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Convertor e-Factura XML &amp; ZIP ANAF în Excel (.xlsx) și PDF — 100% Offline | InvoiceBox</title>
+  <meta name="description" content="Convertește arhive ZIP din ANAF SPV și fișiere XML RO e-Factura (UBL 2.1 / CIUS-RO) în Excel curat cu 4 foi (.xlsx) și PDF-uri gata de printat, 100% local în browser fără upload pe server." />
+  <link rel="canonical" href="https://p-valentin.github.io/invoicebox/ro/" />
+  <link rel="alternate" hreflang="en" href="https://p-valentin.github.io/invoicebox/" />
+  <link rel="alternate" hreflang="ro" href="https://p-valentin.github.io/invoicebox/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://p-valentin.github.io/invoicebox/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ro_RO" />
+  <meta property="og:title" content="Convertor e-Factura XML &amp; ZIP ANAF în Excel și PDF — 100% Offline" />
+  <meta property="og:description" content="Dezarhivează automat ZIP-uri ANAF SPV, ignoră semnatura_*.xml, detectează duplicate și exportă Excel cu 4 foi fără să șteargă zerourile la CUI și IBAN." />
+  <meta property="og:url" content="https://p-valentin.github.io/invoicebox/ro/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "InvoiceBox — Convertor e-Factura Offline",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "inLanguage": "ro",
+    "url": "https://p-valentin.github.io/invoicebox/ro/",
+    "offers": {
+      "@type": "Offer",
+      "price": "14.00",
+      "priceCurrency": "EUR",
+      "url": "https://valivali.gumroad.com/l/invoicebox"
+    },
+    "description": "Convertor 100% local în browser pentru arhive ZIP ANAF SPV și XML-uri RO e-Factura (UBL 2.1 / CIUS-RO) în Excel (.xlsx) cu 4 foi și PDF."
+  }
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">IB</div>
+        <span>InvoiceBox</span>
+        <span class="offline-pill"><span class="offline-dot"></span><span data-i18n="badgeOffline">100% Local · Zero Upload pe Server</span></span>
+      </div>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="lang-en" type="button">EN</button>
+          <button id="lang-ro" class="active" type="button">RO</button>
+        </div>
+        <button id="pro-btn" class="btn btn-accent btn-sm" type="button" data-i18n="unlockPro">Activează Pro (€14)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Convertește arhive ZIP e-Factura (UBL/EU) în Excel și PDF — 100% offline.</h1>
+      <p data-i18n="heroSub">Trage arhive ZIP din ANAF SPV sau XML-uri RO e-Factura, Peppol, XRechnung. Facturile nu părăsesc niciodată calculatorul tău.</p>
+
+      <div class="trust-strip">
+        <div class="trust-item"><strong>✓</strong><span data-i18n="feature1">Rulează 100% în browser — poți opri internetul ca să verifici.</span></div>
+        <div class="trust-item"><strong>✓</strong><span data-i18n="feature2">Păstrează zerourile de început pentru CUI, IBAN și nr. factură în Excel.</span></div>
+        <div class="trust-item"><strong>✓</strong><span data-i18n="feature3">Detectează automat facturi duplicate și greșeli de sumă / TVA.</span></div>
+      </div>
+    </section>
+
+    <section id="dropzone" class="dropzone" tabindex="0">
+      <h2 data-i18n="dropTitle">Trage aici fișiere XML sau arhive ZIP</h2>
+      <p data-i18n="dropSub">Dezarhivează automat ZIP-uri imbricate din ANAF SPV și ignoră fișierele semnatura_*.xml.</p>
+      <div class="btn-row">
+        <input id="file-input" type="file" multiple accept=".xml,.zip,application/xml,text/xml,application/zip" class="hidden" />
+        <button id="browse-btn" class="btn btn-primary" type="button" data-i18n="btnBrowse">Alege Fișiere / ZIP</button>
+        <button id="sample-btn" class="btn" type="button" data-i18n="btnSample">Încarcă 4 Facturi Demo</button>
+        <button id="clear-btn" class="btn hidden" type="button" data-i18n="btnClear">Golește</button>
+      </div>
+    </section>
+
+    <div id="limit-banner" class="banner hidden">
+      <span id="limit-banner-text" data-i18n="freeLimitNote"></span>
+      <button id="limit-unlock-btn" class="btn btn-accent btn-sm" type="button" data-i18n="unlockPro">Activează Pro (€14)</button>
+    </div>
+
+    <section id="results" class="hidden">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label" data-i18n="statInvoices">Facturi Citite</div>
+          <div class="stat-val" id="stat-count">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="statSkipped">Semnături Ignorate</div>
+          <div class="stat-val" id="stat-skipped">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="statWarnings">Alerte Audit</div>
+          <div class="stat-val" id="stat-warnings">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="statTotal">Total Brut</div>
+          <div class="stat-sub" id="stat-totals">-</div>
+        </div>
+      </div>
+
+      <div class="workspace-bar">
+        <input id="search-input" class="search-input" type="search" placeholder="Caută după furnizor, nr. factură, CUI, monedă..." />
+        <div class="btn-row">
+          <button id="export-xlsx-btn" class="btn btn-accent" type="button">
+            <span data-i18n="btnXlsx">Exportă Excel 4 Foi (.xlsx)</span>
+            <span id="xlsx-pro-tag" class="pill pro-tag">PRO</span>
+          </button>
+          <button id="export-csv-btn" class="btn" type="button" data-i18n="btnCsv">Exportă CSV</button>
+          <button id="export-pdf-btn" class="btn" type="button">
+            <span data-i18n="btnBatchPdf">Pachet PDF (Toate)</span>
+            <span id="pdf-pro-tag" class="pill pro-tag">PRO</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="thDoc">Nr. Factură</th>
+              <th data-i18n="thDate">Dată</th>
+              <th data-i18n="thSupplier">Furnizor / CUI</th>
+              <th data-i18n="thBuyer">Client</th>
+              <th class="num" data-i18n="thNet">Fără TVA</th>
+              <th class="num" data-i18n="thVat">TVA</th>
+              <th class="num" data-i18n="thGross">Total</th>
+              <th data-i18n="thStd">Format</th>
+              <th class="num" data-i18n="thAction">Detalii</th>
+            </tr>
+          </thead>
+          <tbody id="invoice-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="audit-panel">
+        <h3 data-i18n="auditTitle">Verificări Automate (Audit)</h3>
+        <div id="audit-list"></div>
+      </div>
+    </section>
+
+    <section class="faq-section" aria-label="Întrebări frecvente e-Factura">
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Cum funcționează cu arhivele ZIP ANAF SPV?</h3>
+          <p>Trage direct arhiva <code>.zip</code> descărcată din SPV (chiar și ZIP-uri în ZIP). InvoiceBox ignoră automat fișierele <code>semnatura_*.xml</code> și citește toate facturile RO e-Factura (UBL 2.1 / CIUS-RO), inclusiv facturile storno (381).</p>
+        </div>
+        <div class="faq-card">
+          <h3>De ce 100% local, fără server?</h3>
+          <p>Facturile conțin prețuri, clienți, CUI și IBAN-uri confidențiale. InvoiceBox procesează totul exclusiv în browserul tău — poți opri Wi-Fi după încărcare și funcționează identic pe Windows, Mac și Linux.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Ce conține fișierul Excel (.xlsx) cu 4 foi?</h3>
+          <p>Separă <strong>Summary</strong> (o factură pe rând), <strong>Line Items</strong> (produse/servicii), <strong>VAT Breakdown</strong> (defalcare TVA pe cote 19%/9%/5%/0%) și <strong>Audit Warnings</strong> (duplicate și erori de calcul), păstrând zerourile la CUI și IBAN.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" data-i18n="footerDisclaimer">
+      Utilitar cu scop informativ — verifică întotdeauna cifrele cu XML-urile originale înainte de raportarea la ANAF. Zero cookie-uri, zero tracking, procesare 100% locală.
+    </footer>
+  </main>
+
+  <div id="pro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title" data-i18n="modalTitle">Activează InvoiceBox Pro — €14 (o singură dată)</h3>
+        <button id="modal-close" class="close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p data-i18n="modalDesc">Fără abonament. Deblochează procesare nelimitată de arhive ZIP ANAF, Excel formatat cu 4 foi (cu păstrarea zerourilor la CUI/IBAN) și export PDF în lot.</p>
+
+      <a id="gumroad-buy-link" class="btn btn-accent" style="width:100%; justify-content:center; padding:11px 16px;" href="#" target="_blank" rel="noopener" data-i18n="modalBuy">Cumpără Licență Pe Viață (€14) →</a>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+        <label for="license-key-input" style="font-size:12px; font-weight:600; color:var(--ink-muted);" data-i18n="modalHaveKey">Ai deja o cheie de licență?</label>
+        <div class="license-form">
+          <input id="license-key-input" type="text" placeholder="Introdu cheia Gumroad..." />
+          <button id="activate-key-btn" class="btn btn-primary" type="button" data-i18n="modalActivate">Activează</button>
+        </div>
+        <div id="license-msg" class="form-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.__INITIAL_LANG__ = 'ro';</script>
+  <script type="module" src="../src/app.js"></script>
+</body>
+</html>
