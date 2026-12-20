@@ -2,8 +2,8 @@
 // Replace GUMROAD_PRODUCT_ID and GUMROAD_CHECKOUT_URL after creating the €14 product on Gumroad.
 
 export const LICENSE_CONFIG = {
-  GUMROAD_PRODUCT_ID: 'REPLACE_WITH_GUMROAD_PRODUCT_ID',
-  GUMROAD_CHECKOUT_URL: 'https://gumroad.com/', // Replace with your product link
+  GUMROAD_PRODUCT_ID: 'faqHVJBDJtH6BoRJZa7KcA==',
+  GUMROAD_CHECKOUT_URL: 'https://valivali.gumroad.com/l/invoicebox',
   FREE_BATCH_LIMIT: 5,
   PRICE_LABEL: '€14 one-time',
 };
