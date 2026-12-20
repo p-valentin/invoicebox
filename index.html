@@ -5,6 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>InvoiceBox — Offline EU & RO e-Invoice (UBL / ZIP) to Excel & PDF</title>
   <meta name="description" content="Batch-convert RO e-Factura ANAF ZIPs, Peppol BIS 3.0, XRechnung, and ZUGFeRD XML invoices into 4-sheet Excel (.xlsx) and clean PDFs 100% locally in your browser." />
+  <link rel="canonical" href="https://p-valentin.github.io/invoicebox/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="InvoiceBox — Offline EU & RO e-Invoice (UBL / ZIP) to Excel & PDF" />
+  <meta property="og:description" content="100% client-side batch converter for RO e-Factura ANAF ZIPs, Peppol BIS 3.0, German XRechnung, and ZUGFeRD XMLs. Exports 4-sheet Excel (.xlsx) and printable PDFs with zero server uploads." />
+  <meta property="og:url" content="https://p-valentin.github.io/invoicebox/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "InvoiceBox",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux",
+    "url": "https://p-valentin.github.io/invoicebox/",
+    "offers": {
+      "@type": "Offer",
+      "price": "14.00",
+      "priceCurrency": "EUR",
+      "url": "https://valivali.gumroad.com/l/invoicebox"
+    },
+    "description": "100% offline browser batch converter for EN 16931 UBL 2.1, RO e-Factura CIUS-RO ANAF ZIPs, Peppol BIS 3.0, German XRechnung, and ZUGFeRD/CII XML invoices into 4-sheet Excel (.xlsx) and printable PDFs."
+  }
+  </script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -110,6 +133,23 @@
       <div class="audit-panel">
         <h3 data-i18n="auditTitle">Accounting Audit Checks</h3>
         <div id="audit-list"></div>
+      </div>
+    </section>
+
+    <section class="faq-section" aria-label="Supported formats and FAQ">
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Supported e-Invoice Standards</h3>
+          <p><strong>RO e-Factura (CIUS-RO):</strong> Drop raw nested ZIP archives directly from ANAF SPV — <code>semnatura_*.xml</code> files are skipped automatically. Also supports <strong>Peppol BIS 3.0</strong>, <strong>German XRechnung (UBL &amp; CII)</strong>, and <strong>ZUGFeRD / Factur-X XML</strong>.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Why 100% Offline Matters</h3>
+          <p>Invoices contain sensitive supplier prices, tax IDs, and IBANs. InvoiceBox runs pure client-side JavaScript in your browser — disconnect Wi-Fi after loading and every feature still works.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Excel Leading-Zero &amp; Audit Safety</h3>
+          <p>Exported <code>.xlsx</code> files separate <strong>Summary</strong>, <strong>Line Items</strong>, <strong>VAT Breakdown</strong>, and <strong>Audit Warnings</strong>, forcing text formatting for CUI, VAT IDs, IBANs, and invoice numbers so Excel never corrupts them.</p>
+        </div>
       </div>
     </section>
 
