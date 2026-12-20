@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InvoiceBox — Offline EU & RO e-Invoice (UBL / ZIP) to Excel & PDF</title>
+  <meta name="description" content="Batch-convert RO e-Factura ANAF ZIPs, Peppol BIS 3.0, XRechnung, and ZUGFeRD XML invoices into 4-sheet Excel (.xlsx) and clean PDFs 100% locally in your browser." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">IB</div>
+        <span>InvoiceBox</span>
+        <span class="offline-pill"><span class="offline-dot"></span><span data-i18n="badgeOffline">100% Local · Zero Server Uploads</span></span>
+      </div>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button id="lang-en" class="active" type="button">EN</button>
+          <button id="lang-ro" type="button">RO</button>
+        </div>
+        <button id="pro-btn" class="btn btn-accent btn-sm" type="button" data-i18n="unlockPro">Unlock Pro (€14)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 data-i18n="heroTitle">Batch-convert EU &amp; RO e-Invoices to Excel &amp; PDF — 100% offline.</h1>
+      <p data-i18n="heroSub">Drop UBL 2.1, RO e-Factura (ANAF nested ZIPs), Peppol BIS 3.0, XRechnung, or ZUGFeRD/CII XMLs. Files never leave your browser.</p>
+
+      <div class="trust-strip">
+        <div class="trust-item"><strong>✓</strong><span data-i18n="feature1">Runs 100% in your browser — turn off Wi-Fi to verify.</span></div>
+        <div class="trust-item"><strong>✓</strong><span data-i18n="feature2">Preserves leading zeros in CUI, VAT IDs, and IBANs in Excel.</span></div>
+        <div class="trust-item"><strong>✓</strong><span data-i18n="feature3">Catches duplicate invoices and net + VAT math mismatches automatically.</span></div>
+      </div>
+    </section>
+
+    <section id="dropzone" class="dropzone" tabindex="0">
+      <h2 data-i18n="dropTitle">Drop XML or ZIP files here</h2>
+      <p data-i18n="dropSub">Automatically unpacks nested ANAF SPV ZIPs and skips semnatura_*.xml files.</p>
+      <div class="btn-row">
+        <input id="file-input" type="file" multiple accept=".xml,.zip,application/xml,text/xml,application/zip" class="hidden" />
+        <button id="browse-btn" class="btn btn-primary" type="button" data-i18n="btnBrowse">Select Files / ZIPs</button>
+        <button id="sample-btn" class="btn" type="button" data-i18n="btnSample">Load 4 Sample Invoices</button>
+        <button id="clear-btn" class="btn hidden" type="button" data-i18n="btnClear">Clear</button>
+      </div>
+    </section>
+
+    <div id="limit-banner" class="banner hidden">
+      <span id="limit-banner-text" data-i18n="freeLimitNote"></span>
+      <button id="limit-unlock-btn" class="btn btn-accent btn-sm" type="button" data-i18n="unlockPro">Unlock Pro (€14)</button>
+    </div>
+
+    <section id="results" class="hidden">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label" data-i18n="statInvoices">Invoices Parsed</div>
+          <div class="stat-val" id="stat-count">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="statSkipped">Skipped Signatures</div>
+          <div class="stat-val" id="stat-skipped">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="statWarnings">Audit Flags</div>
+          <div class="stat-val" id="stat-warnings">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i18n="statTotal">Gross Totals</div>
+          <div class="stat-sub" id="stat-totals">-</div>
+        </div>
+      </div>
+
+      <div class="workspace-bar">
+        <input id="search-input" class="search-input" type="search" placeholder="Filter by supplier, invoice #, CUI/VAT, currency..." />
+        <div class="btn-row">
+          <button id="export-xlsx-btn" class="btn btn-accent" type="button">
+            <span data-i18n="btnXlsx">Export 4-Sheet Excel (.xlsx)</span>
+            <span id="xlsx-pro-tag" class="pill pro-tag">PRO</span>
+          </button>
+          <button id="export-csv-btn" class="btn" type="button" data-i18n="btnCsv">Export CSV</button>
+          <button id="export-pdf-btn" class="btn" type="button">
+            <span data-i18n="btnBatchPdf">Batch PDF Pack</span>
+            <span id="pdf-pro-tag" class="pill pro-tag">PRO</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="thDoc">Invoice #</th>
+              <th data-i18n="thDate">Date</th>
+              <th data-i18n="thSupplier">Supplier / Tax ID</th>
+              <th data-i18n="thBuyer">Customer</th>
+              <th class="num" data-i18n="thNet">Net</th>
+              <th class="num" data-i18n="thVat">VAT</th>
+              <th class="num" data-i18n="thGross">Gross</th>
+              <th data-i18n="thStd">Format</th>
+              <th class="num" data-i18n="thAction">Inspect</th>
+            </tr>
+          </thead>
+          <tbody id="invoice-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="audit-panel">
+        <h3 data-i18n="auditTitle">Accounting Audit Checks</h3>
+        <div id="audit-list"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer" data-i18n="footerDisclaimer">
+      Informational utility only — always verify exported figures against original XMLs before filing with tax authorities. Zero cookies, zero analytics, 100% local processing.
+    </footer>
+  </main>
+
+  <div id="pro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title" data-i18n="modalTitle">Unlock InvoiceBox Pro — €14 One-Time</h3>
+        <button id="modal-close" class="close-x" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p data-i18n="modalDesc">No subscription. One payment unlocks unlimited batch ZIP/XML processing, 4-sheet formatted Excel (.xlsx) with leading-zero protection, and batch PDF packs forever.</p>
+
+      <a id="gumroad-buy-link" class="btn btn-accent" style="width:100%; justify-content:center; padding:11px 16px;" href="#" target="_blank" rel="noopener" data-i18n="modalBuy">Get Lifetime Key (€14) →</a>
+
+      <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+        <label for="license-key-input" style="font-size:12px; font-weight:600; color:var(--ink-muted);" data-i18n="modalHaveKey">Already have a license key?</label>
+        <div class="license-form">
+          <input id="license-key-input" type="text" placeholder="Enter Gumroad license key..." />
+          <button id="activate-key-btn" class="btn btn-primary" type="button" data-i18n="modalActivate">Activate</button>
+        </div>
+        <div id="license-msg" class="form-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

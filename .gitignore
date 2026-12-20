@@ -1,0 +1,5 @@
+dist/
+LAUNCH_KIT.md
+tests/sample-output.xlsx
+node_modules/
+.DS_Store
