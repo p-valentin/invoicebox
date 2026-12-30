@@ -35,6 +35,27 @@ export function renderInvoiceHtml(inv, lang = 'en') {
         vatBreakdown: 'Defalcare TVA',
         notes: 'Mențiuni',
       }
+    : lang === 'de'
+    ? {
+        supplier: 'Lieferant',
+        buyer: 'Empfänger',
+        issueDate: 'Rechnungsdatum',
+        dueDate: 'Fällig am',
+        taxId: 'USt-IdNr. / Steuernr.',
+        iban: 'IBAN',
+        ref: 'Leitweg-ID / Ref.',
+        item: 'Leistung / Position',
+        qty: 'Menge',
+        unitPrice: 'Einzelpreis',
+        vatPct: 'USt. %',
+        lineNet: 'Netto',
+        lineVat: 'USt.',
+        netTotal: 'Nettosumme',
+        vatTotal: 'Umsatzsteuer',
+        grossTotal: 'Gesamtbetrag',
+        vatBreakdown: 'USt.-Aufschlüsselung',
+        notes: 'Hinweise',
+      }
     : {
         supplier: 'Supplier',
         buyer: 'Customer',

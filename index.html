@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://p-valentin.github.io/invoicebox/" />
   <link rel="alternate" hreflang="en" href="https://p-valentin.github.io/invoicebox/" />
   <link rel="alternate" hreflang="ro" href="https://p-valentin.github.io/invoicebox/ro/" />
+  <link rel="alternate" hreflang="de" href="https://p-valentin.github.io/invoicebox/xrechnung/" />
   <link rel="alternate" hreflang="x-default" href="https://p-valentin.github.io/invoicebox/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="InvoiceBox — Offline EU & RO e-Invoice (UBL / ZIP) to Excel & PDF" />
@@ -44,6 +45,7 @@
       <div class="top-actions">
         <div class="lang-switch" role="group" aria-label="Language">
           <button id="lang-en" class="active" type="button">EN</button>
+          <button id="lang-de" type="button">DE</button>
           <button id="lang-ro" type="button">RO</button>
         </div>
         <button id="pro-btn" class="btn btn-accent btn-sm" type="button" data-i18n="unlockPro">Unlock Pro (€14)</button>
@@ -156,8 +158,11 @@
       </div>
     </section>
 
-    <footer class="site-footer" data-i18n="footerDisclaimer">
-      Informational utility only — always verify exported figures against original XMLs before filing with tax authorities. Zero cookies, zero analytics, 100% local processing.
+    <footer class="site-footer">
+      <span data-i18n="footerDisclaimer">Informational utility only — always verify exported figures against original XMLs before filing with tax authorities. Zero cookies, zero analytics, 100% local processing.</span>
+      <div style="margin-top:8px; font-size:12px;">
+        <a href="./ro/">RO e-Factura</a> · <a href="./anaf-spv-zip/">ANAF SPV ZIP</a> · <a href="./xrechnung/">XRechnung &amp; ZUGFeRD (DE)</a> · <a href="./peppol/">Peppol BIS 3.0</a>
+      </div>
     </footer>
   </main>
 

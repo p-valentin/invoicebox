@@ -41,16 +41,18 @@ function downloadBlob(blob, filename) {
 }
 
 function applyTranslations() {
-  const dict = TRANSLATIONS[state.lang];
+  const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.en;
   document.documentElement.lang = state.lang;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
+    if (window.__KEEP_HERO__ && (key === 'heroTitle' || key === 'heroSub')) return;
     if (dict[key]) el.textContent = dict[key];
   });
   $('search-input').placeholder = dict.searchPlaceholder;
   $('license-key-input').placeholder = dict.modalPlaceholder;
-  $('lang-en').classList.toggle('active', state.lang === 'en');
-  $('lang-ro').classList.toggle('active', state.lang === 'ro');
+  $('lang-en')?.classList.toggle('active', state.lang === 'en');
+  $('lang-ro')?.classList.toggle('active', state.lang === 'ro');
+  $('lang-de')?.classList.toggle('active', state.lang === 'de');
   updateProUi();
 }
 
@@ -238,8 +240,9 @@ function closeProModal() {
 }
 
 // Wire events
-$('lang-en').addEventListener('click', () => { state.lang = 'en'; applyTranslations(); render(); });
-$('lang-ro').addEventListener('click', () => { state.lang = 'ro'; applyTranslations(); render(); });
+$('lang-en')?.addEventListener('click', () => { window.__KEEP_HERO__ = false; state.lang = 'en'; applyTranslations(); render(); });
+$('lang-ro')?.addEventListener('click', () => { window.__KEEP_HERO__ = false; state.lang = 'ro'; applyTranslations(); render(); });
+$('lang-de')?.addEventListener('click', () => { window.__KEEP_HERO__ = false; state.lang = 'de'; applyTranslations(); render(); });
 
 $('browse-btn').addEventListener('click', () => $('file-input').click());
 $('file-input').addEventListener('change', (e) => {
@@ -287,7 +290,7 @@ $('export-xlsx-btn').addEventListener('click', async () => {
 $('export-csv-btn').addEventListener('click', () => {
   const pro = isProActive();
   const active = pro ? state.allInvoices : state.allInvoices.slice(0, LICENSE_CONFIG.FREE_BATCH_LIMIT);
-  const delim = state.lang === 'ro' ? ';' : ',';
+  const delim = (state.lang === 'ro' || state.lang === 'de') ? ';' : ',';
   const csv = buildSummaryCsv(active, delim);
   const dateStr = new Date().toISOString().slice(0, 10);
   downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `InvoiceBox-Summary-${dateStr}.csv`);
